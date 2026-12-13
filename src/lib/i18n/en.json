@@ -110,7 +110,7 @@
     "release": "Release Year",
     "rating": "Rating",
     "platforms": "SUPPORTED SYSTEMS",
-    "platform": "PLATFORM",
+    "platform": "Platform",
     "filter_platform": "Filter the game list by this platform",
     "description": "Description",
     "back_to_catalog": "Back to Catalog",
