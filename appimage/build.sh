@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds the Fream AppImage in an Ubuntu 24.04 container (glibc 2.39) so it runs on older systems too
-# (handheld Linux devices). Output: client/appimage/out/*.AppImage
+# (handheld Linux devices). Output: appimage/out/*.AppImage
 # Needs podman (or docker: CONTAINER=docker npm run build:appimage).
 set -euo pipefail
 cd "$(dirname "$0")"

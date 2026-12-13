@@ -1,7 +1,7 @@
 # Build environment for the Fream AppImage.
 #
 # An AppImage ships its libraries but always uses the TARGET system's glibc, so it has to be built on a distro
-# with an old enough glibc. Ubuntu 24.04: glibc 2.39 (runs on SteamOS 3.x and every current distro) and
+# with an old enough glibc. Ubuntu 24.04: glibc 2.39 (runs on every current distro, also on immutable handheld systems) and
 # GStreamer 1.24 (has the VA-API encoder `vah264enc` that fream-capture prefers).
 FROM docker.io/library/ubuntu:24.04
 
