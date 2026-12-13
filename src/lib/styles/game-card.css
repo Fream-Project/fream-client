@@ -1,0 +1,190 @@
+.game-card {
+    background: #171a21;
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    border: 1px solid transparent;
+}
+
+.game-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 10px rgba(102, 192, 244, 0.15);
+    border-color: rgba(102, 192, 244, 0.3);
+}
+
+.cover-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    background: #0f141d;
+}
+
+.cover-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(15, 20, 29, 0.95) 0%, rgba(15, 20, 29, 0.4) 100%);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    display: flex;
+    align-items: flex-end;
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+.game-card:hover .card-overlay {
+    opacity: 1;
+}
+
+.overlay-genres {
+    font-size: 0.8rem;
+    color: #66c0f4;
+    margin: 0 0 5px 0;
+}
+
+.overlay-genres-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 5px;
+}
+
+.clickable-genre {
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #c6d4df;
+    font-size: 0.72rem;
+    padding: 2px 6px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.clickable-genre:hover {
+    background: rgba(102, 192, 244, 0.3);
+    border-color: #66c0f4;
+    color: #ffffff;
+}
+
+.overlay-year {
+    font-size: 0.8rem;
+    color: #8f98a0;
+    margin: 0;
+}
+
+.card-info {
+    padding: 10px 12px;
+    background: #171a21;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.game-title {
+    color: white;
+    font-weight: 500;
+    margin: 0;
+    font-size: 1.1rem;
+    color: #c6d4df;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 500;
+}
+
+.game-card:hover .game-title {
+    color: #ffffff;
+}
+
+.game-library {
+    font-size: 0.75rem;
+    color: #567088;
+}
+
+.overlay-details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+}
+
+.overlay-genres-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.clickable-genre, .clickable-year {
+    background: rgba(0, 0, 0, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #c6d4df;
+    padding: 3px 7px;
+    border-radius: 3px;
+    font-size: 0.72rem;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.clickable-genre:hover, .clickable-genre.active,
+.clickable-year:hover, .clickable-year.active {
+    background: rgba(102, 192, 244, 0.3);
+    border-color: #66c0f4;
+    color: #ffffff;
+    box-shadow: 0 0 8px rgba(102, 192, 244, 0.4);
+}
+
+.filter-bar {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    background: #171a21;
+    padding: 12px 16px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    margin-bottom: 20px;
+}
+
+.filter-input-wrapper {
+    flex: 1;
+    min-width: 130px;
+}
+
+.clickable-genre, .clickable-year, .playtime-badge {
+    background: rgba(0, 0, 0, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #c6d4df;
+    padding: 3px 7px;
+    border-radius: 3px;
+    font-size: 0.72rem;
+    font-family: inherit;
+}
+
+.clickable-genre, .clickable-year {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.clickable-genre:hover, .clickable-genre.active,
+.clickable-year:hover, .clickable-year.active {
+    background: rgba(102, 192, 244, 0.3);
+    border-color: #66c0f4;
+    color: #ffffff;
+    box-shadow: 0 0 8px rgba(102, 192, 244, 0.4);
+}
+
+.playtime-badge {
+    color: #5cb85c;
+    border-color: rgba(92, 184, 92, 0.3);
+    background: rgba(23, 26, 33, 0.85);
+}

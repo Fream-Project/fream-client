@@ -1,0 +1,1235 @@
+.mp-toast {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: #10b981;
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    z-index: 3000;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.mp-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100%;
+    background-color: #0f1218;
+    color: #e2e8f0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden;
+    position: relative;
+}
+
+.mp-body {
+    display: flex;
+    flex: 1;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* Sidebar */
+.mp-sidebar {
+    width: 265px;
+    min-width: 240px;
+    background: #141822;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+}
+
+.mp-sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.mp-btn-icon {
+    background: #202430;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #fff;
+    border-radius: 6px;
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+}
+
+.mp-btn-icon:hover {
+    background: #2b3244;
+}
+
+.mp-sidebar-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px;
+}
+
+.mp-section-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.45);
+    padding: 8px 8px 4px 8px;
+    letter-spacing: 0.5px;
+}
+
+.mp-lobby-item {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 10px;
+    gap: 12px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.15s ease;
+    margin-bottom: 2px;
+}
+
+.mp-lobby-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.mp-lobby-item.active {
+    background: rgba(59, 130, 246, 0.18);
+}
+
+.mp-avatar-wrap {
+    position: relative;
+}
+
+.mp-lobby-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #2a3040;
+    color: #3b82f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mp-connected-dot {
+    position: absolute;
+    top: -1px;
+    right: -1px;
+    width: 10px;
+    height: 10px;
+    background-color: #10b981;
+    border-radius: 50%;
+    border: 2px solid #141822;
+}
+
+.mp-lobby-info {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.mp-lobby-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: #cbd5e1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mp-lobby-sub {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* Main Area */
+.mp-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #0f1218;
+    height: 100%;
+    overflow: hidden;
+}
+
+.mp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 18px;
+    background: rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mp-title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mp-title-row h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #f1f5f9;
+}
+
+.mp-btn-copy-id {
+    background: rgba(59, 130, 246, 0.14);
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    color: #93c5fd;
+    border-radius: 4px;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.mp-btn-copy-id:hover {
+    background: rgba(59, 130, 246, 0.28);
+    color: #ffffff;
+}
+
+.mp-header-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.mp-btn-primary {
+    background: #3b82f6;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    padding: 7px 13px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.mp-btn-primary:hover {
+    background: #2563eb;
+}
+
+.mp-btn-primary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.mp-btn-danger {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #fca5a5;
+    border-radius: 5px;
+    padding: 7px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.mp-btn-danger:hover {
+    background: rgba(239, 68, 68, 0.3);
+    color: #ffffff;
+}
+
+/* Top Half: Virtual LAN Peers Table */
+.mp-lan-section {
+    flex: 1;
+    min-height: 160px;
+    padding: 12px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    overflow-y: auto;
+}
+
+.mp-peers-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    text-align: left;
+}
+
+.mp-peers-table th {
+    padding: 7px 8px;
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 600;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mp-peers-table td {
+    padding: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* Bottom Half: Horizontal Split for Voice Chat */
+.mp-voice-split {
+    flex: 1.15;
+    min-height: 230px;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    overflow: hidden;
+    background: #12161f;
+}
+
+.mp-voice-lobby-col {
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+}
+
+.mp-voice-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.02);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.mp-voice-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.mp-btn-voice-toggle {
+    padding: 6px 11px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: #202634;
+    color: #e2e8f0;
+    transition: all 0.15s;
+}
+
+.mp-btn-voice-toggle.active- mute,
+.mp-btn-voice-toggle.active-alert {
+    background: rgba(239, 68, 68, 0.22);
+    border-color: rgba(239, 68, 68, 0.5);
+    color: #fca5a5;
+}
+
+.mp-voice-tree {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.mp-voice-user-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: #181d29;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: border-color 0.12s, box-shadow 0.12s;
+}
+
+.mp-voice-user-card.speaking {
+    border-color: #10b981;
+    box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.4);
+}
+
+.mp-voice-user-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.mp-voice-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #475569;
+    transition: background 0.1s, box-shadow 0.1s;
+}
+
+.mp-voice-indicator.speaking {
+    background: #10b981;
+    box-shadow: 0 0 8px #10b981;
+}
+
+.mp-voice-username {
+    font-size: 13px;
+    font-weight: 500;
+    color: #f1f5f9;
+}
+
+.mp-voice-badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: #f87171;
+}
+
+.mp-peer-audio-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.mp-peer-vol-slider {
+    width: 75px;
+    accent-color: #3b82f6;
+    cursor: pointer;
+}
+
+/* Right Column: Audio Settings */
+.mp-voice-settings-col {
+    padding: 12px 16px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.mp-setting-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.mp-setting-group label {
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.6);
+    text-transform: uppercase;
+}
+
+.mp-select,
+.mp-input,
+.mp-container select.form-input,
+.mp-modal-box select.form-input {
+    background: #1b202e;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 5px;
+    padding: 7px 10px;
+    color: #f1f5f9;
+    font-size: 12px;
+    outline: none;
+}
+
+/* Without `appearance: none` WebKitGTK draws the native (GTK-themed, light) dropdown and the styles above
+   seem to have no effect — so `.mp-select` gets its own chevron like the global `select.form-input`. */
+.mp-select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 28px;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 9px center;
+    background-size: 12px;
+    transition: border-color 0.15s, background-color 0.15s;
+}
+
+.mp-select:hover {
+    border-color: rgba(255, 255, 255, 0.22);
+    background-color: #222838;
+}
+
+.mp-select:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.mp-select option,
+.mp-container select.form-input option,
+.mp-modal-box select.form-input option {
+    background-color: #181b23;
+    color: #f1f5f9;
+}
+
+.mp-select:focus,
+.mp-input:focus,
+.mp-container select.form-input:focus,
+.mp-modal-box select.form-input:focus {
+    border-color: #3b82f6;
+}
+
+.mp-select:focus,
+.mp-input:focus {
+    border-color: #3b82f6;
+}
+
+.mp-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 0;
+    font-size: 13px;
+}
+
+.mp-gate-meter-bar {
+    position: relative;
+    height: 8px;
+    width: 100%;
+    background: #1b202e;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mp-gate-meter-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #10b981, #3b82f6);
+    transition: width 0.06s linear;
+}
+
+.mp-gate-threshold-marker {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #f59e0b;
+}
+
+.mp-empty {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 14px;
+}
+
+.mp-rp-diag {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-family: monospace;
+    font-size: 11px;
+    color: rgba(226, 232, 240, 0.85);
+    text-align: left;
+}
+
+.mp-rp-diag .ok {
+    color: #10b981;
+}
+
+.mp-rp-diag .warn {
+    color: #f59e0b;
+}
+
+.mp-rp-diag .bad {
+    color: #ef4444;
+}
+
+/* Modals */
+.mp-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.mp-modal-box {
+    background: #181b23;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    padding: 20px;
+    width: 340px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.mp-modal-box h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #f1f5f9;
+}
+
+.mp-friends-list {
+    max-height: 200px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 12px 0 16px 0;
+}
+
+.mp-friend-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.mp-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.mp-status-tag {
+    background: rgba(239, 68, 68, 0.18);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #fca5a5;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.mp-voice-full {
+    flex: 1.15;
+    min-height: 230px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #12161f;
+}
+
+.mp-voice-full .mp-voice-lobby-col {
+    flex: 1;
+    border-right: none;
+}
+
+.mp-voice-settings-modal {
+    width: 420px;
+    max-width: 92vw;
+}
+
+.mp-voice-full {
+    flex: 1.15;
+    min-height: 230px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #12161f;
+}
+
+.mp-voice-full .mp-voice-lobby-col {
+    flex: 1;
+    border-right: none;
+}
+
+.mp-voice-settings-modal {
+    width: 420px;
+    max-width: 92vw;
+}
+
+/* Remote Stream Stage (Viewer) */
+.mp-remote-stream-stage {
+    margin: 10px 14px 0 14px;
+    background: #0b0e14;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.mp-remote-stream-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: #161b26;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 12px;
+}
+
+.mp-remote-stream-video {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-height: 320px;
+    background: #000;
+}
+
+.mp-remote-stream-video img {
+    max-width: 100%;
+    max-height: 320px;
+    object-fit: contain;
+}
+
+/* Bottom-Right Floating Preview Modal (Sender) */
+.mp-pip-preview-dock {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 2500;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.mp-pip-popover {
+    width: 310px;
+    max-height: 70vh;
+    overflow-y: auto;
+    background: #181c26;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 8px;
+    padding: 12px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.mp-pip-popover-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #93c5fd;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.mp-pip-peer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.mp-pip-peer-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: #f1f5f9;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mp-pip-mode-group {
+    display: flex;
+    gap: 3px;
+}
+
+.mp-pip-mode-group button {
+    background: #232938;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #cbd5e1;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 7px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.mp-pip-mode-group button.active {
+    background: #3b82f6;
+    border-color: #60a5fa;
+    color: #ffffff;
+}
+
+.mp-pip-card {
+    width: 260px;
+    background: #141822;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+.mp-pip-video-wrap {
+    position: relative;
+    width: 100%;
+    height: 146px;
+    background: #090b10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mp-pip-video-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.mp-pip-placeholder {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.mp-pip-live-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: #ef4444;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.mp-pip-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 8px;
+    background: #181d29;
+    gap: 6px;
+}
+
+.mp-btn-voice-toggle.active-tab {
+    background: rgba(59, 130, 246, 0.25);
+    border-color: #3b82f6;
+    color: #93c5fd;
+}
+
+.mp-stream-window-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100vh;
+    background: #090b10;
+    color: #e2e8f0;
+    overflow: hidden;
+    user-select: none;
+}
+
+.mp-stream-window-toolbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    background: linear-gradient(to bottom, rgba(10, 12, 18, 0.92) 0%, rgba(10, 12, 18, 0.75) 70%, rgba(10, 12, 18, 0) 100%);
+    gap: 12px;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.mp-stream-window-toolbar.mp-toolbar-hidden {
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+}
+
+.mp-stream-reveal-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 51;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+.mp-stream-window-container:hover .mp-stream-reveal-btn {
+    opacity: 1;
+}
+
+.mp-stream-reveal-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+    color: #f8fafc;
+}
+
+.mp-stream-window-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+}
+
+.mp-stream-window-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mp-stream-vol-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #cbd5e1;
+}
+
+.mp-stream-window-stage {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000000;
+    overflow: hidden;
+}
+
+.mp-stream-window-stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Interactive SVG controller mapper modal */
+.mp-controller-bind-modal {
+    width: 940px;
+    max-width: 96vw;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    overflow: hidden;
+}
+
+.mp-controller-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.mp-controller-modal-sub {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.55);
+    margin-top: 4px;
+}
+
+.mp-controller-preset-bar {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.mp-bind-capture-banner {
+    background: rgba(59, 130, 246, 0.16);
+    border: 1px dashed #60a5fa;
+    border-radius: 8px;
+    padding: 12px 14px;
+    cursor: crosshair;
+}
+
+.mp-bind-capture-title {
+    font-size: 13px;
+    color: #e2e8f0;
+}
+
+.mp-bind-capture-hint {
+    font-size: 11px;
+    color: #93c5fd;
+    margin-top: 3px;
+}
+
+.mp-controller-modal-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 16px;
+    min-height: 0;
+    flex: 1;
+    overflow: hidden;
+}
+
+.mp-controller-svg-panel {
+    background: #12151e;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.mp-pad-svg {
+    width: 100%;
+    max-height: 310px;
+    user-select: none;
+}
+
+.mp-svg-hotspot {
+    cursor: pointer;
+}
+
+.mp-svg-hotspot rect,
+.mp-svg-hotspot circle {
+    fill: #242b3d;
+    stroke: #475569;
+    stroke-width: 1.8;
+    transition: fill 0.12s ease, stroke 0.12s ease;
+}
+
+.mp-svg-hotspot text {
+    fill: #e2e8f0;
+    font-size: 11px;
+    font-weight: 700;
+    text-anchor: middle;
+    pointer-events: none;
+}
+
+.mp-svg-hotspot:hover rect,
+.mp-svg-hotspot:hover circle {
+    fill: #2f3a52;
+    stroke: #93c5fd;
+}
+
+.mp-svg-hotspot.listening rect,
+.mp-svg-hotspot.listening circle {
+    fill: rgba(59, 130, 246, 0.38);
+    stroke: #60a5fa;
+    stroke-width: 2.5;
+}
+
+.mp-svg-hotspot.pressed rect,
+.mp-svg-hotspot.pressed circle {
+    fill: rgba(16, 185, 129, 0.42);
+    stroke: #10b981;
+    stroke-width: 2.5;
+}
+
+.mp-controller-extra-options {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 10px;
+    margin-top: 8px;
+}
+
+.mp-controller-bind-list {
+    background: #12151e;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 10px 12px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.mp-bind-group-header {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #93c5fd;
+    margin-top: 8px;
+    margin-bottom: 2px;
+}
+
+.mp-bind-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid transparent;
+}
+
+.mp-bind-row.listening {
+    border-color: #60a5fa;
+    background: rgba(59, 130, 246, 0.12);
+}
+
+.mp-bind-row.active-input {
+    border-color: #10b981;
+    background: rgba(16, 185, 129, 0.12);
+}
+
+.mp-bind-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #e2e8f0;
+}
+
+.mp-bind-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.mp-bind-slot-btn {
+    background: #1e2433;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #cbd5e1;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    min-width: 130px;
+    text-align: center;
+}
+
+.mp-bind-slot-btn:hover {
+    background: #283044;
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+.mp-bind-slot-btn.listening {
+    background: #2563eb;
+    border-color: #60a5fa;
+    color: #ffffff;
+}
+
+.mp-bind-clear-btn {
+    background: rgba(239, 68, 68, 0.18);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #fca5a5;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 7px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+/* Stream window in fullscreen: hide Fream's own title bar (minimize / maximize / close) completely. */
+body.fream-stream-fullscreen .fream-titlebar {
+    display: none !important;
+}
+
+/* Screen sharing: player assignment of a viewer's controllers (streamer's input settings) */
+.mp-pip-pad-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 3px 0 3px 12px;
+    font-size: 12px;
+    color: #cbd5e1;
+}
+
+.mp-pip-pad-select {
+    width: auto;
+    min-width: 110px;
+    padding: 3px 6px;
+    font-size: 12px;
+}
+
+.mp-pip-pad-empty,
+.mp-pip-pad-hint {
+    padding: 3px 0 3px 12px;
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+.mp-pip-pad-hint {
+    padding-left: 0;
+    margin-top: 6px;
+}
+
+.mp-pip-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #cbd5e1;
+    cursor: pointer;
+}
+
+.mp-member-avatar {
+    display: inline-flex;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+
+/* Ping column: fixed width, so a running / finished ping does not resize the table. */
+.mp-peers-table .mp-ping-cell {
+    width: 260px;
+    min-width: 260px;
+}
+
+.mp-ping-result,
+.mp-ping-running {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 22px;
+    margin: 0;
+    padding: 0 8px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    background: transparent;
+    color: #cbd5e1;
+    font-family: monospace;
+    font-size: 11px;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+
+.mp-ping-result {
+    cursor: pointer;
+}
+
+.mp-ping-result:hover:not(:disabled) {
+    border-color: rgba(255, 255, 255, 0.12);
+    background: #202634;
+}
+
+.mp-ping-result:disabled {
+    cursor: default;
+}
+
+.mp-ping-result.timeout {
+    color: #f87171;
+    font-family: inherit;
+}
+
+.mp-ping-range {
+    opacity: 0.65;
+}
+
+.mp-ping-running {
+    opacity: 0.8;
+}
+
+.mp-ping-progress {
+    position: relative;
+    width: 60px;
+    height: 3px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+}
+
+.mp-ping-progress > span {
+    position: absolute;
+    inset: 0 auto 0 0;
+    background: #66c0f4;
+    transition: width 0.2s;
+}

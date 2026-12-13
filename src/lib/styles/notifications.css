@@ -1,0 +1,141 @@
+.overlay-toast-wrapper {
+    position: fixed;
+    top: 42px;
+    left: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 8px;
+    z-index: 99999;
+    pointer-events: none;
+}
+
+.fream-toast-card {
+    pointer-events: auto;
+    width: 310px;
+    background: #171d25;
+    border: 1px solid #2a3f5a;
+    border-radius: 2px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75);
+    animation: toastSlideInFromLeft 0.22s cubic-bezier(0, 0, 0.2, 1);
+    user-select: none;
+    box-sizing: border-box;
+}
+
+.toast-avatar-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.toast-avatar {
+    width: 38px;
+    height: 38px;
+    background: linear-gradient(135deg, #2b5376, #142232);
+    color: #67c1f5;
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+}
+
+.toast-avatar-img {
+    object-fit: cover;
+}
+
+.toast-status-bar {
+    width: 4px;
+    height: 38px;
+    margin-left: 4px;
+    border-radius: 1px;
+    background-color: #57cbde;
+}
+
+.toast-status-bar.in-game {
+    background-color: #90ba3c;
+}
+
+.toast-status-bar.online {
+    background-color: #57cbde;
+}
+
+.toast-status-bar.offline {
+    background-color: #8f98a0;
+}
+
+.toast-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    flex: 1;
+}
+
+.toast-username {
+    font-size: 13px;
+    font-weight: 600;
+    color: #e3eaef;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.2;
+}
+
+.toast-action {
+    font-size: 11px;
+    color: #8f98a0;
+    line-height: 1.3;
+}
+
+.toast-subtext {
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 1px;
+}
+
+.toast-subtext.in-game {
+    color: #90ba3c;
+}
+
+.toast-subtext.online {
+    color: #57cbde;
+}
+
+.toast-subtext.offline {
+    color: #8f98a0;
+}
+
+@keyframes toastSlideInFromLeft {
+    from {
+        transform: translateX(-110%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+.fream-toast-card {
+    cursor: default;
+}
+
+.fream-toast-card.clickable {
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.fream-toast-card.clickable:hover {
+    border-color: #66c0f4;
+    background: #1b2633;
+}

@@ -1,0 +1,156 @@
+.featured-wrapper {
+    margin-bottom: 40px;
+    width: 100%;
+}
+
+.featured-card {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    background: #0f141d;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    height: 380px !important;
+    max-height: 380px !important;
+    box-sizing: border-box;
+}
+
+.featured-media {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    background: #171a21;
+    overflow: hidden;
+}
+
+.featured-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover !important;
+    object-position: center !important;
+    display: block;
+}
+
+.media-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, transparent 50%, #0f141d 100%);
+    pointer-events: none;
+}
+
+.featured-info {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    background: #0f141d;
+    height: 380px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.featured-title {
+    font-size: 1.6rem;
+    margin: 0 0 10px 0;
+    color: #ffffff;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.featured-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.release-badge {
+    background: #2a475e;
+    color: #66c0f4;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.genres-text {
+    color: #8f98a0;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.featured-description {
+    color: #c6d4df;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 6;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 0;
+}
+
+.carousel-nav {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.carousel-dot {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    padding: 10px;
+    border-radius: 4px;
+    color: #8f98a0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+
+    position: relative;
+    overflow: hidden;
+    border-bottom: 3px solid transparent;
+}
+
+.carousel-dot:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.carousel-dot.active {
+    background: #2a475e;
+    color: #66c0f4;
+    border-bottom: 3px solid transparent;
+}
+
+.carousel-dot.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background-color: #66c0f4;
+    width: 0%;
+    animation: progress-bar 6000ms linear forwards;
+}
+
+@keyframes progress-bar {
+    0% {
+        width: 0%;
+    }
+    100% {
+        width: 100%;
+    }
+}
+
+.dot-title {
+    display: block;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

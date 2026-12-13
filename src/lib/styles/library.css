@@ -1,0 +1,18 @@
+@import './comments.css';
+
+.dropdown-trigger .arrow {
+    font-size: 0.65rem;
+    color: #66c0f4;
+}
+
+.empty-state, .no-games {
+    text-align: center;
+    padding: 60px 20px;
+    color: #8f98a0;
+}
+
+.empty-state h3 {
+    color: #ffffff;
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}

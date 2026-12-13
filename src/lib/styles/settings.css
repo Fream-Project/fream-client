@@ -1,0 +1,219 @@
+.settings-section h2 {
+    color: #66c0f4;
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 10px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+}
+
+.setting-label {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+}
+
+.setting-label span {
+    text-align: left !important;
+}
+
+.setting-control {
+    position: relative;
+}
+
+.dropdown-trigger {
+    background: #10141b;
+    border: 1px solid #2a3f5a;
+    color: #c6d4df;
+    padding: 8px 14px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-width: 160px;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.dropdown-trigger:hover,
+.dropdown-trigger.open {
+    background: #1b2838;
+    border-color: #66c0f4;
+    color: #ffffff;
+}
+
+.dropdown-trigger .arrow {
+    font-size: 0.65rem;
+    color: #66c0f4;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background: #1b2838;
+    border: 1px solid #2a475e;
+    border-radius: 3px;
+    overflow: hidden;
+    z-index: 1000;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 10px 14px;
+    background: transparent;
+    border: none;
+    color: #c6d4df;
+    font-size: 0.9rem;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.15s, color 0.15s;
+}
+
+.dropdown-item:hover,
+.dropdown-item.active {
+    background: #2a475e;
+    color: #ffffff;
+}
+
+.path-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
+}
+
+.path-control-group {
+    display: flex;
+    gap: 10px;
+    flex-grow: 1;
+    max-width: 600px;
+}
+
+.path-input {
+    flex-grow: 1;
+    background: #10141b;
+    border: 1px solid #2a3f5a;
+    color: #8f98a0;
+    padding: 8px 12px;
+    border-radius: 3px;
+    font-family: monospace;
+    font-size: 0.9rem;
+    outline: none;
+}
+
+.setting-hint {
+    color: #8f98a0;
+    font-size: 0.85rem;
+    margin: 4px 0 0 0;
+    text-align: left !important;
+}
+
+.storage-status-info {
+    margin-top: 15px;
+    font-size: 0.85rem;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.status-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+}
+
+.status-badge.error { color: #ff4d4d; }
+.status-badge.success { color: #5cb85c; }
+
+/* Audio Controls */
+.volume-control-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 200px;
+}
+
+.volume-slider {
+    flex: 1;
+    accent-color: #66c0f4;
+    cursor: pointer;
+    height: 5px;
+    background: #10141b;
+    border-radius: 3px;
+}
+
+.volume-percentage {
+    color: #66c0f4;
+    font-size: 0.9rem;
+    min-width: 40px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 22px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #10141b;
+    border: 1px solid #2a3f5a;
+    transition: .2s;
+    border-radius: 22px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 14px;
+    width: 14px;
+    left: 3px;
+    bottom: 3px;
+    background-color: #8f98a0;
+    transition: .2s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: #1b2838;
+    border-color: #66c0f4;
+}
+
+input:checked + .slider:before {
+    transform: translateX(22px);
+    background-color: #66c0f4;
+}

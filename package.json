@@ -1,0 +1,43 @@
+{
+  "name": "client",
+  "version": "0.7.0",
+  "description": "",
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+    "tauri": "tauri",
+    "build:capture": "cargo build --release --manifest-path fream-capture/Cargo.toml && mkdir -p src-tauri/binaries && cp fream-capture/target/release/fream-capture src-tauri/binaries/fream-capture-$(rustc -vV | sed -n 's/^host: //p')",
+    "build:appimage": "bash appimage/build.sh",
+    "test:stream": "node --test tests/stream/*.test.ts",
+    "test:plugins": "node --test tests/plugins/*.test.ts",
+    "test:library": "node --test tests/library/*.test.ts"
+  },
+  "license": "CC-BY-NC-SA-4.0",
+  "dependencies": {
+    "@tauri-apps/api": "^2.11.1",
+    "@tauri-apps/plugin-dialog": "^2.7.2",
+    "@tauri-apps/plugin-opener": "^2",
+    "svelte-i18n": "^4.0.1"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-static": "^4.0.1",
+    "@sveltejs/kit": "^3.5.2",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@tauri-apps/cli": "^2",
+    "@types/node": "^24.19.2",
+    "svelte": "^5.60.2",
+    "svelte-check": "^4.8.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.2"
+  },
+  "overrides": {
+    "esbuild": "^0.25.12"
+  },
+  "imports": {
+    "#lib/*": "./src/lib/*"
+  }
+}

@@ -1,0 +1,458 @@
+.runtime-view .page-container,
+.proton-view .page-container {
+    padding: 20px;
+    color: #c6d4df;
+}
+
+.runtime-view .header-left,
+.proton-view .header-left {
+    display: flex;
+    flex-direction: column;
+}
+
+.runtime-view .back-link,
+.proton-view .back-link {
+    color: #66c0f4;
+    text-decoration: none;
+    font-size: 0.85rem;
+    margin-bottom: 5px;
+}
+.runtime-view .back-link:hover,
+.proton-view .back-link:hover {
+    text-decoration: underline;
+}
+
+.runtime-view .page-header,
+.proton-view .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.runtime-view .page-header h2,
+.proton-view .page-header h2 {
+    color: #ffffff;
+    font-size: 1.5rem;
+    margin: 0;
+    font-weight: 500;
+}
+
+.runtime-view .btn-add,
+.proton-view .btn-add {
+    background: linear-gradient(135deg, #214b6e 0%, #31658f 100%);
+    color: white;
+    border: 1px solid #66c0f4;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    font-size: 1.8rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, filter 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.runtime-view .btn-add:hover,
+.proton-view .btn-add:hover {
+    filter: brightness(1.2);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(102, 192, 244, 0.2);
+}
+
+.runtime-view .empty-state,
+.proton-view .empty-state {
+    color: #8f98a0;
+    font-style: italic;
+    padding: 30px 0;
+    text-align: center;
+}
+
+.runtime-view .settings-section,
+.proton-view .settings-section {
+    background: #171a21;
+    padding: 20px 25px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    margin-bottom: 25px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.runtime-view .settings-section h2,
+.proton-view .settings-section h2 {
+    color: #66c0f4;
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 10px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.runtime-view .settings-list .setting-row,
+.proton-view .settings-list .setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.runtime-view .settings-list .setting-row:last-child,
+.proton-view .settings-list .setting-row:last-child {
+    margin-bottom: 0;
+}
+
+.runtime-view .setting-label,
+.proton-view .setting-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.runtime-view .setting-control,
+.proton-view .setting-control {
+    position: relative;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 24px;
+    box-sizing: border-box;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.modal-content {
+    background: #181a21;
+    width: 600px;
+    max-height: calc(100vh - 48px);
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+    border: 1px solid #3d4450;
+    color: #c6d4df;
+    overflow: hidden;
+}
+
+.modal-content.plan-editor-modal {
+    width: 960px;
+    max-width: 96vw;
+    height: 86vh;
+    max-height: calc(100vh - 48px);
+}
+
+.modal-header {
+    padding: 18px 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.modal-header h3 {
+    margin: 0;
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.btn-close {
+    background: transparent;
+    border: none;
+    color: #8f98a0;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+.btn-close:hover {
+    color: #ff4d4d;
+}
+
+.modal-search-bar {
+    padding: 15px 25px;
+    display: flex;
+    gap: 12px;
+    background: rgba(0, 0, 0, 0.2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    position: relative;
+    z-index: 20;
+    flex-shrink: 0;
+}
+
+.custom-select-wrapper {
+    position: relative;
+    min-width: 150px;
+    z-index: 30;
+}
+
+.custom-select-trigger {
+    background: #10141b;
+    border: 1px solid #2a3f5a;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    height: 100%;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+}
+.custom-select-trigger:hover {
+    border-color: #66c0f4;
+}
+.custom-select-trigger .arrow {
+    font-size: 0.65rem;
+    color: #66c0f4;
+}
+
+.custom-select-menu {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background: #1b2838;
+    border: 1px solid #2a475e;
+    border-radius: 3px;
+    overflow: hidden;
+    z-index: 10000;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+}
+
+.custom-select-item {
+    padding: 10px 12px;
+    color: #c6d4df;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+.custom-select-item:hover,
+.custom-select-item.active {
+    background: #2a475e;
+    color: white;
+}
+
+.search-input {
+    flex: 1;
+    background: #10141b;
+    color: white;
+    border: 1px solid #2a3f5a;
+    border-radius: 3px;
+    padding: 8px 12px;
+    outline: none;
+}
+.search-input:focus {
+    border-color: #66c0f4;
+    box-shadow: 0 0 6px rgba(102, 192, 244, 0.3);
+}
+
+/* Scrollbarer Hauptbereich im Modal */
+.modal-results {
+    padding: 20px 24px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    flex: 1 1 auto;
+    min-height: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.modal-results .setting-row {
+    padding: 10px 15px;
+    margin-bottom: 8px;
+}
+
+/* Execution Plan Editor Layout inside Modal */
+.plan-editor-scroll-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-bottom: 8px;
+}
+
+.plan-editor-scroll-content > * {
+    flex-shrink: 0;
+}
+
+.plan-placeholders-box {
+    background: #14171d;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-family: monospace;
+    font-size: 0.78rem;
+    color: #9ca3af;
+    line-height: 1.5;
+}
+
+.plan-section-box {
+    background: #14171d;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    padding: 16px;
+}
+
+.plan-phase-card {
+    background: #14171d;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+
+.plan-phase-card.launch-phase {
+    border-color: rgba(102, 192, 244, 0.4);
+}
+
+.plan-phase-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    cursor: pointer;
+    background: #1b1f27;
+    border-radius: 5px;
+    user-select: none;
+    transition: background 0.15s;
+}
+
+.plan-phase-header:hover {
+    background: #222731;
+}
+
+.plan-phase-body {
+    padding: 14px 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.plan-step-card {
+    background: #20252f;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 6px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.plan-step-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: nowrap;
+}
+
+.plan-step-actions {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.modal-footer {
+    padding: 14px 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: #181a21;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.installing-btn {
+    background: #2a3f5a;
+    color: #c6d4df;
+    border: 1px solid #3d4450;
+    cursor: default;
+}
+
+/* Delete buttons are `btn-action btn-remove`. Two classes so the rule beats both the global `.btn-action`
+   (app.css: blue background, blue hover, margin-top) and the unrelated global `.btn-remove` of profile.css
+   (borderless grey icon button), whichever stylesheet happened to load last. */
+.btn-action.btn-remove {
+    background: transparent;
+    border: 1px solid rgba(255, 77, 77, 0.4);
+    color: #ff4d4d;
+    font-size: inherit;
+}
+.btn-action.btn-remove:hover:not(:disabled) {
+    background: rgba(255, 77, 77, 0.15);
+    border-color: #ff4d4d;
+    color: #ff4d4d;
+}
+
+/* Buttons inside list rows and modals sit on the row's centre line (app.css gives `.btn-action` a top margin
+   meant for stand-alone forms). */
+.runtime-view .setting-control .btn-action,
+.modal-content .btn-action {
+    margin-top: 0;
+}
+
+.btn-disabled {
+    background: #10141b;
+    border: 1px solid #2a3f5a;
+    color: #8f98a0;
+    padding: 6px 14px;
+    border-radius: 3px;
+    font-size: 0.85rem;
+    cursor: not-allowed;
+}
+
+.modal-status {
+    text-align: center;
+    color: #8f98a0;
+    padding: 30px;
+    font-style: italic;
+}
+
+.runtime-version {
+    color: #ffffff;
+    font-weight: 500;
+    font-family: monospace;
+}
+
+.runtime-kind {
+    color: #66c0f4;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: rgba(102, 192, 244, 0.1);
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+
+.release-name {
+    font-weight: 500;
+    color: #ffffff;
+}
+
+.release-date {
+    color: #8f98a0;
+    font-size: 0.8rem;
+    font-family: monospace;
+}

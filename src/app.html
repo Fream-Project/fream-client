@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%sveltekit.assets%/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fream</title>
+    <script>
+      // In-game overlay (separate process, see src-tauri/src/overlay): its pages (the overlay itself and the
+      // Fream pages in its windows) are a remote UI of the Fream client. Every command except plugin and
+      // overlay_* commands runs in the client, and storage changes are written through to the client.
+      // Runs before the app's own code, in every frame of the overlay window.
+      (function () {
+        var top;
+        try {
+          top = window.top;
+          if (!top || top.location.pathname.indexOf('/overlay') !== 0) return;
+        } catch (e) {
+          return;
+        }
+        // The overlay page itself must be transparent (gamescope shows the game wherever nothing is drawn). Set
+        // here, before any stylesheet: the page's own rule came after app.css's opaque html/body background and
+        // was lost whenever the dev server served a component's raw source as its CSS (stale vite-plugin-svelte
+        // cache; measured: every overlay pixel had alpha 255, also around pinned windows).
+        if (window === top) {
+          var transparent = document.createElement('style');
+          transparent.textContent = 'html, body { background: transparent !important; }';
+          document.head.appendChild(transparent);
+        }
+        var base = top.__TAURI_INTERNALS__;
+        if (!base) return;
+        var forward = function (cmd, args) {
+          return base.invoke('overlay_forward_invoke', { cmd: cmd, args: args === undefined ? {} : args });
+        };
+        // Pages in the overlay's windows (iframes): Tauri sets up its internals only in the main frame (and
+        // there they cannot be changed). Each page gets an object that inherits them, with commands forwarded.
+        if (window !== top && !window.__TAURI_INTERNALS__) {
+          var internals = Object.create(base);
+          Object.defineProperty(internals, 'invoke', {
+            value: function (cmd, args, options) {
+              // Only the overlay process's own commands (overlay/app.rs) run here, overlay_set_pad_exclusive and the
+              // other settings of the client go to the client like every other command
+              if (/^(plugin:|overlay_(forward_invoke|perf_snapshot|get_state|set_open|apply_hotkey|set_pinned|set_notifying|browser_))/.test(cmd)) {
+                return base.invoke(cmd, args, options);
+              }
+              return forward(cmd, args);
+            }
+          });
+          window.__TAURI_INTERNALS__ = internals;
+          window.__TAURI_EVENT_PLUGIN_INTERNALS__ = top.__TAURI_EVENT_PLUGIN_INTERNALS__;
+          window.isTauri = true;
+        }
+        // Storage written in the overlay goes to the client too (settings, login, ...), but only after the
+        // overlay took over the client's storage (before that, defaults written at start-up would overwrite the
+        // client's values, e.g. its device id). The overlay's own window layout stays local.
+        var proto = window.Storage && window.Storage.prototype;
+        if (proto && !proto.__frOverlayPatched) {
+          var setItem = proto.setItem, removeItem = proto.removeItem;
+          var sync = function (key, value) {
+            if (!top.__frOverlayStorageSync || String(key).indexOf('fream_overlay_layout') === 0) return;
+            forward('__overlay_storage', { key: String(key), value: value }).catch(function () {});
+          };
+          // Only real changes are sent (pages write their defaults on every load).
+          proto.setItem = function (key, value) {
+            var changed = this === window.localStorage && this.getItem(key) !== String(value);
+            setItem.call(this, key, value);
+            if (changed) sync(key, String(value));
+          };
+          proto.removeItem = function (key) {
+            var changed = this === window.localStorage && this.getItem(key) !== null;
+            removeItem.call(this, key);
+            if (changed) sync(key, null);
+          };
+          proto.__frOverlayPatched = true;
+          // Local-only access (taking over the client's storage at start must not echo every key back).
+          window.__frOverlayLocalStorage = {
+            set: function (key, value) { setItem.call(window.localStorage, key, value); },
+            remove: function (key) { removeItem.call(window.localStorage, key); }
+          };
+        }
+      })();
+    </script>
+    %sveltekit.head%
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents">%sveltekit.body%</div>
+  </body>
+</html>

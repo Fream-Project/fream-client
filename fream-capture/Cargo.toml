@@ -1,0 +1,20 @@
+[package]
+name = "fream-capture"
+version = "0.7.0"
+edition = "2021"
+description = "Fream Remote Play capture helper: XDG ScreenCast portal + GStreamer encode pipeline"
+
+# Separate crate on purpose: GStreamer is linked HERE only. The Fream app itself must start on systems without
+# GStreamer; it spawns this helper (or falls back to the Python helper) when a stream starts.
+
+[dependencies]
+gstreamer = "0.24"
+gstreamer-app = "0.24"
+gstreamer-video = "0.24"
+ashpd = { version = "0.12", default-features = false, features = ["tokio"] }
+tokio = { version = "1", features = ["rt", "macros"] }
+libc = "0.2"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
