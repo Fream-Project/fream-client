@@ -720,8 +720,8 @@
         window.removeEventListener('blur', onWindowBlur);
     });
 
-    const timeText = $derived(now.toLocaleTimeString($locale || 'de', { hour: '2-digit', minute: '2-digit' }));
-    const dateText = $derived(now.toLocaleDateString($locale || 'de', { weekday: 'long', day: 'numeric', month: 'long' }));
+    const timeText = $derived(now.toLocaleTimeString($locale || 'en', { hour: '2-digit', minute: '2-digit' }));
+    const dateText = $derived(now.toLocaleDateString($locale || 'en', { weekday: 'long', day: 'numeric', month: 'long' }));
 </script>
 
 <svelte:window onpointermove={moveAction} onpointerup={endAction} onpointercancel={endAction} />

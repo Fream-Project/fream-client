@@ -7,5 +7,5 @@ const savedLocale = typeof window !== 'undefined' ? localStorage.getItem('app_la
 
 init({
     fallbackLocale: 'en',
-    initialLocale: savedLocale || 'de',
+    initialLocale: savedLocale || 'en',
 });

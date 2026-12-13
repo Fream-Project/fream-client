@@ -52,7 +52,7 @@
      * @return Text
      */
     const gb = (mb: number | null | undefined) => (mb === null || mb === undefined ? null : mb / 1024);
-    const timeText = $derived(now.toLocaleTimeString($locale || 'de', { hour: '2-digit', minute: '2-digit' }));
+    const timeText = $derived(now.toLocaleTimeString($locale || 'en', { hour: '2-digit', minute: '2-digit' }));
     const fontSize = $derived(s.size === 'small' ? 11 : s.size === 'large' ? 16 : 13);
 </script>
 
