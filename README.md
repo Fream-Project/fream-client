@@ -25,7 +25,7 @@ skipped without it.
 
 ## Documentation
 
-Repository `fream-doc` on GitHub, Markdown that reads directly in the browser.
+View the full documentation in the Repository `fream-doc`.
 
 ## License
 
