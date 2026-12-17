@@ -1847,15 +1847,15 @@
                             </label>
 
 
-                            <label class="config-field" style="flex-direction: row; align-items: center; gap: 10px; cursor: pointer; margin-top: 4px;">
+                            <label class="config-check">
                                 <input
                                         type="checkbox"
                                         bind:checked={gameConfig.isolate_network}
                                 />
-                                <div>
-                                    <div style="font-weight: 600; color: #f1f5f9;">{$t('game_page.isolate_network')}</div>
-                                    <span class="field-hint" style="display: block;">{$t('game_page.isolate_network_hint')}</span>
-                                </div>
+                                <span>
+                                    <span class="config-check-title">{$t('game_page.isolate_network')}</span>
+                                    <span class="config-check-hint">{$t('game_page.isolate_network_hint')}</span>
+                                </span>
                             </label>
 
                             <div class="form-actions">

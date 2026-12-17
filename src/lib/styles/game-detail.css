@@ -1036,3 +1036,27 @@
 
 /* Download size: the hover hint says the extracted game can be larger. */
 .size-hint { cursor: help; }
+
+/* Checkbox of the game settings with title and hint, on its own line below the fields */
+.config-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 12px;
+    cursor: pointer;
+}
+
+.config-check input {
+    margin-top: 3px;
+    flex-shrink: 0;
+}
+
+.config-check-title {
+    display: block;
+    font-weight: 600;
+    color: #f1f5f9;
+}
+
+.config-check-hint {
+    display: block;
+}

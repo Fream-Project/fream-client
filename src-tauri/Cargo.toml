@@ -1,6 +1,6 @@
 [package]
 name = "Fream"
-version = "0.7.0"
+version = "0.7.1"
 description = "Fream Client for Linux"
 authors = ["The Fream Project"]
 license = "CC-BY-NC-SA-4.0"
