@@ -29,6 +29,7 @@
     import UserAvatar from '#lib/components/UserAvatar.svelte';
     import FriendPickerModal from '#lib/components/FriendPickerModal.svelte';
     import UserSearchModal from '#lib/components/UserSearchModal.svelte';
+    import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
     import { userCard } from '#lib/userCard.ts';
     import { userSummaries, resolveUser, resolveUsers } from '#lib/users.ts';
     import {
@@ -47,6 +48,7 @@
     let chats: Chat[] = [];
     let friendState: FriendState = { friendIds: [], incomingIds: [], outgoingIds: [] };
     let activeChatId: string | null = null;
+    let confirmingLeave = false;
     let messages: RawMessage[] = [];
     let messageText = '';
     let selectedFile: File | null = null;
@@ -402,13 +404,18 @@
     }
 
     /**
-     * Leaves the chat after asking
+     * Asks whether the open chat should be left, see `handleLeaveChat`
+     */
+    function askLeaveChat() {
+        if (activeChatId) confirmingLeave = true;
+    }
+
+    /**
+     * Leaves the chat, after the question of `askLeaveChat` was confirmed
      */
     async function handleLeaveChat() {
+        confirmingLeave = false;
         if (!activeChatId) return;
-
-        const confirmText = get(t)('chat.leave_confirm_message');
-        if (!confirm(confirmText)) return;
 
         try {
             await leaveChat(activeChatId);
@@ -776,7 +783,7 @@
                     <div>
                         <h3>{activeChat ? getChatTitle(activeChat) : $t('chat.default_chat_title')}</h3>
                     </div>
-                    <button class="btn-leave-chat" on:click={handleLeaveChat}>
+                    <button class="btn-leave-chat" on:click={askLeaveChat}>
                         {$t('chat.leave_chat')}
                     </button>
                 </div>
@@ -1043,5 +1050,16 @@
             outgoingIds={friendState.outgoingIds}
             onClose={() => showUserSearch = false}
             onChanged={loadFriendState}
+    />
+{/if}
+
+{#if confirmingLeave}
+    <ConfirmDialog
+            title={$t('chat.leave_chat')}
+            message={$t('chat.leave_confirm_message')}
+            confirmLabel={$t('chat.leave_chat')}
+            danger={true}
+            onConfirm={handleLeaveChat}
+            onCancel={() => (confirmingLeave = false)}
     />
 {/if}

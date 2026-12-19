@@ -53,6 +53,7 @@
     import { getAuthorizedMediaUrl } from '#lib/media.ts';
     import type { GameConfig, LaunchError, GameData, GameExecutor, SyncReport, EntrySyncResult, SaveResolution } from '#lib/types.ts';
     import SaveManager from '#lib/components/SaveManager.svelte';
+    import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
     import { platformOptions, matchesPlatforms } from '#lib/platformFilter.ts';
     import SaveConflictDialog from '#lib/components/SaveConflictDialog.svelte';
     import { askInThisWindow, launchWithSaveDecisions, LaunchCancelled } from '#lib/saveConflicts.ts';
@@ -85,6 +86,7 @@
 
     let gameLoading = $state(true);
     let errorMsg = $state("");
+    let confirmingUninstall = $state(false);
 
     let userId = $state("");
     let jwtToken = $state("");
@@ -836,11 +838,18 @@
     }
 
     /**
-     * Deletes the game after asking
+     * Asks whether the game should be deleted, see `handleUninstall`
+     */
+    function askUninstall() {
+        showManageMenu = false;
+        confirmingUninstall = true;
+    }
+
+    /**
+     * Deletes the game, after the question of `askUninstall` was confirmed
      */
     async function handleUninstall() {
-        if (!confirm($t('game_page.confirm_uninstall'))) return;
-        showManageMenu = false;
+        confirmingUninstall = false;
         isUninstalling = true;
         try {
             await uninstallGame(currentGameId);
@@ -1745,7 +1754,7 @@
                                             <button class="dropdown-item" disabled={isReinitializing} onclick={handleReinitialize}>
                                                 {isReinitializing ? ($t('game_page.reinitializing')) : $t('game_page.reinitialize')}
                                             </button>
-                                            <button class="dropdown-item" disabled={isUninstalling} onclick={handleUninstall}>
+                                            <button class="dropdown-item" disabled={isUninstalling} onclick={askUninstall}>
                                                 {isUninstalling ? ($t('game_page.uninstalling')) : $t('game_page.uninstall')}
                                             </button>
                                         </div>
@@ -2028,4 +2037,15 @@
             </div>
         </div>
     </div>
+{/if}
+
+{#if confirmingUninstall}
+    <ConfirmDialog
+            title={$t('game_page.uninstall')}
+            message={$t('game_page.confirm_uninstall')}
+            confirmLabel={$t('game_page.uninstall')}
+            danger={true}
+            onConfirm={handleUninstall}
+            onCancel={() => (confirmingUninstall = false)}
+    />
 {/if}

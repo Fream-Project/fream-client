@@ -46,6 +46,7 @@
     import { fetchUserChats, createChat, sendMessage } from '#lib/api/messaging.ts';
     import { fetchFriends, fetchUsername, fetchCurrentUserId, type Friend } from '#lib/api.ts';
     import UserAvatar from '#lib/components/UserAvatar.svelte';
+    import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
     import FriendPickerModal from '#lib/components/FriendPickerModal.svelte';
     import { userCard } from '#lib/userCard.ts';
 
@@ -58,6 +59,7 @@
     let networks: VirtualNetwork[] = [];
     let friends: Friend[] = [];
     let activeNetworkId: string | null = null;
+    let confirmingLeave = false;
     let members: NetworkMember[] = [];
     let audioDevices: AudioDevices = { inputs: [], outputs: [] };
     let appAudioSources: ShareableSource[] = [];
@@ -856,11 +858,18 @@
     }
 
     /**
-     * Leaves the lobby
+     * Asks whether the open lobby should be left, see `handleLeaveLobby`
+     */
+    function askLeaveLobby() {
+        if (activeNetworkId) confirmingLeave = true;
+    }
+
+    /**
+     * Leaves the lobby, after the question of `askLeaveLobby` was confirmed
      */
     async function handleLeaveLobby() {
+        confirmingLeave = false;
         if (!activeNetworkId) return;
-        if (!confirm(get(t)('multiplayer.leave_confirm'))) return;
 
         try {
             if (mpStatus.activeNetworkId === activeNetworkId) {
@@ -1161,7 +1170,7 @@
                             <button class="mp-btn-primary" on:click={() => openInviteModal()}>
                                 {$t('multiplayer.invite_friend')}
                             </button>
-                            <button class="mp-btn-danger" on:click={handleLeaveLobby}>
+                            <button class="mp-btn-danger" on:click={askLeaveLobby}>
                                 {$t('multiplayer.leave_lobby')}
                             </button>
                         </div>
@@ -1822,5 +1831,16 @@
             busy={sendingInvites}
             onConfirm={handleInviteFriendsSubmit}
             onCancel={() => showInviteModal = false}
+    />
+{/if}
+
+{#if confirmingLeave}
+    <ConfirmDialog
+            title={$t('multiplayer.leave_lobby')}
+            message={$t('multiplayer.leave_confirm')}
+            confirmLabel={$t('multiplayer.leave_lobby')}
+            danger={true}
+            onConfirm={handleLeaveLobby}
+            onCancel={() => (confirmingLeave = false)}
     />
 {/if}
