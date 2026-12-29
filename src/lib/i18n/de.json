@@ -1319,5 +1319,10 @@
     "safe_mode": "Abgesicherter Modus: Plugins der Stufe \"Volle Oberfläche\" sind ausgeschaltet.",
     "skipped": "Dieses Plugin hat beim letzten Start den Client blockiert und wird übersprungen.",
     "try_again": "Erneut versuchen"
+  },
+  "version_check": {
+    "title": "Versionen passen nicht zusammen",
+    "outdated": "Dieser Client ist veraltet für den Server. Empfohlen wird, den neuesten Client der Version {version} zu installieren.",
+    "newer": "Dieser Client ist zu neu für den Server. Empfohlen wird, den neuesten Client der Version {version} zu installieren."
   }
 }

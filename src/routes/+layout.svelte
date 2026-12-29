@@ -27,6 +27,9 @@
     import { page } from '$app/state';
     import type { RouteId } from '$app/types';
     import Navbar from '#lib/components/Navbar.svelte';
+    import VersionMismatchDialog from '#lib/components/VersionMismatchDialog.svelte';
+    import { compareOverall, fetchBackendVersion, overallVersion, type VersionMismatch } from '#lib/versionCheck.ts';
+    import { getVersion } from '@tauri-apps/api/app';
 
     import { invoke } from '@tauri-apps/api/core';
     import { getCurrentWindow } from '@tauri-apps/api/window';
@@ -71,6 +74,27 @@
     let currentUserId = '';
 
     let gamesCache: Map<string, string> = new Map();
+
+    /**
+     * Warning at start when the overall version of client and backend differ, null when they match
+     */
+    let versionMismatch: { mismatch: VersionMismatch; backendVersion: string } | null = null;
+
+    /**
+     * Helper Method: Compares the overall version of this client with the one of the backend, once at start, an
+     * unreachable server or an unknown version is not reported
+     * @param server: string server URL
+     */
+    async function checkBackendVersion(server: string) {
+        const backend = await fetchBackendVersion(server);
+        let client: string | null = null;
+        try {
+            client = await getVersion();
+        } catch {}
+        const mismatch = compareOverall(client, backend);
+        const backendOverall = overallVersion(backend);
+        if (mismatch && backendOverall) versionMismatch = { mismatch, backendVersion: backendOverall };
+    }
 
 
     /**
@@ -523,6 +547,7 @@
         // Notifications always appear in the main window, never in a sub window, set up also when nobody is logged
         // in yet: after a login made later, fresh install the in-game overlay otherwise got no answer to any
         // command and stayed invisible, and no notification appeared until a restart
+        if (isMainWindow && !isEmbedded) void checkBackendVersion(activeServer);
         if (isMainWindow) {
             void setupNotificationListeners();
             void setupOverlayBridge();
@@ -833,6 +858,14 @@
                 <ToastCard {toast} onclick={() => clickToast(toast)} />
             {/each}
         </div>
+
+        {#if ready && versionMismatch}
+            <VersionMismatchDialog
+                    mismatch={versionMismatch.mismatch}
+                    backendVersion={versionMismatch.backendVersion}
+                    onClose={() => (versionMismatch = null)}
+            />
+        {/if}
 
         {#if ready}
             {#if isPluginMainWindow()}

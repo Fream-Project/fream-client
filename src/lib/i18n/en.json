@@ -1319,5 +1319,10 @@
     "safe_mode": "Safe mode: plugins of the level \"Full interface\" are switched off.",
     "skipped": "This plugin blocked the client at the last start and is skipped.",
     "try_again": "Try again"
+  },
+  "version_check": {
+    "title": "Version mismatch",
+    "outdated": "This client is outdated for the server. Installing the latest client of version {version} is recommended.",
+    "newer": "This client is newer than the server. Installing the latest client of version {version} is recommended."
   }
 }
