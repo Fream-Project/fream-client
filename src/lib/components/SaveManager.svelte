@@ -10,7 +10,7 @@
     } from '#lib/tauri/library.ts';
     import { ensureLocalDevice } from '#lib/api/devices.ts';
     import SaveConflictDialog from '#lib/components/SaveConflictDialog.svelte';
-    import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
+    import { askConfirm, dialogQueue, showAlert } from '#lib/dialogs.ts';
     import { bindingText, entryErrorText, statusText } from '#lib/saveTexts.ts';
     import type {
         CloudSaveVersion,
@@ -57,7 +57,6 @@
     let myDeviceId = $state('');
     let expandedOthers = $state<Record<string, boolean>>({});
     let conflicts = $state<EntrySyncResult[] | null>(null);
-    let confirm = $state<{ title: string; message: string; label: string; danger: boolean; run: () => Promise<void> } | null>(null);
 
     onMount(() => {
         void ensureLocalDevice().then((d) => (myDeviceId = d.id)).catch(() => {});
@@ -190,23 +189,35 @@
     /**
      * Runs a sync action, busy meanwhile
      * @param action: () => Promise<SyncReport | void> action
+     * @param done: string | null with a text: a notice shows the result, this text on success, the error otherwise
      */
-    async function run(action: () => Promise<SyncReport | void>) {
+    async function run(action: () => Promise<SyncReport | void>, done: string | null = null) {
         if (busy) return;
         busy = true;
         actionError = '';
+        let failure: string | null = null;
         try {
             const report = await action();
             if (report) {
                 applyReport(report);
                 const open = report.entries.filter((r) => r.status.status === 'conflict' && !r.status.pending);
                 if (open.length > 0) conflicts = open;
+                // A restore or take over reports a failed download or upload of its entry here, it throws nothing
+                const failed = report.entries.find((r) => r.status.status === 'error' || r.status.status === 'invalid');
+                if (failed) failure = statusText($t, failed.status);
             }
             await reload();
         } catch (e) {
-            actionError = String(e);
+            failure = String(e);
         } finally {
             busy = false;
+        }
+        if (done === null) {
+            if (failure) actionError = failure;
+        } else if (failure) {
+            void showAlert($t('common.error'), failure, $t('common.close'));
+        } else {
+            void showAlert($t('saves.done_title'), done, $t('common.close'));
         }
     }
 
@@ -224,73 +235,84 @@
      * @param version: CloudSaveVersion version
      * @param fromOtherDevice: boolean from another device
      */
-    function askRestore(entry: SaveEntryInfo, version: CloudSaveVersion, fromOtherDevice: boolean) {
+    async function askRestore(entry: SaveEntryInfo, version: CloudSaveVersion, fromOtherDevice: boolean) {
         const values = { entry: entry.name, date: formatDate(version.modified), device: deviceLabel(version) };
         const shared = entry.binding !== 'GAME' ? `\n\n${bindingText($t, entry)}` : '';
-        confirm = {
-            title: $t(fromOtherDevice ? 'saves.apply_title' : 'saves.restore_title'),
-            message: $t(fromOtherDevice ? 'saves.apply_confirm' : 'saves.restore_confirm', { values }) + shared,
-            label: $t(fromOtherDevice ? 'saves.apply' : 'saves.restore'),
-            danger: false,
-            run: () =>
-                run(() =>
-                    fromOtherDevice
-                        ? applySaveVersion(gameId, owningGameId, jwt, entry.name, version.saveGameUUID)
-                        : restoreSaveVersion(gameId, owningGameId, jwt, entry.name, version.saveGameUUID)
-                )
-        };
+        const confirmed = await askConfirm(
+            $t(fromOtherDevice ? 'saves.apply_title' : 'saves.restore_title'),
+            $t(fromOtherDevice ? 'saves.apply_confirm' : 'saves.restore_confirm', { values }) + shared,
+            $t(fromOtherDevice ? 'saves.apply' : 'saves.restore')
+        );
+        if (!confirmed) return;
+        await run(
+            () =>
+                fromOtherDevice
+                    ? applySaveVersion(gameId, owningGameId, jwt, entry.name, version.saveGameUUID)
+                    : restoreSaveVersion(gameId, owningGameId, jwt, entry.name, version.saveGameUUID),
+            $t(fromOtherDevice ? 'saves.applied' : 'saves.restored', { values: { entry: entry.name } })
+        );
     }
 
     /**
      * Asks before deleting a version
      * @param version: CloudSaveVersion version
      */
-    function askDeleteVersion(version: CloudSaveVersion) {
-        confirm = {
-            title: $t('saves.delete_version_title'),
-            message: $t('saves.delete_version_confirm', {
-                values: { entry: version.entryName, date: formatDate(version.modified) }
-            }),
-            label: $t('common.delete'),
-            danger: true,
-            run: () =>
-                run(async () => {
-                    const res = await fetch(
-                        `${serverUrl.replace(/\/$/, '')}/api/user/save-game/delete?saveGameUUID=${encodeURIComponent(version.saveGameUUID)}`,
-                        { method: 'POST', headers: { Authorization: `Bearer ${jwt}` } }
-                    );
-                    if (!res.ok) throw new Error($t('saves.delete_error'));
-                })
-        };
+    async function askDeleteVersion(version: CloudSaveVersion) {
+        const values = { entry: version.entryName, date: formatDate(version.modified) };
+        const confirmed = await askConfirm(
+            $t('saves.delete_version_title'),
+            $t('saves.delete_version_confirm', { values }),
+            $t('common.delete'),
+            true
+        );
+        if (!confirmed) return;
+        await run(async () => {
+            const res = await fetch(
+                `${serverUrl.replace(/\/$/, '')}/api/user/save-game/delete?saveGameUUID=${encodeURIComponent(version.saveGameUUID)}`,
+                { method: 'POST', headers: { Authorization: `Bearer ${jwt}` } }
+            );
+            if (!res.ok) throw new Error(await deleteError(res));
+        }, $t('saves.version_deleted', { values }));
+    }
+
+    /**
+     * Helper Method: Error text of a failed delete, with the status and the answer of the server
+     * @param res: Response answer
+     * @return Promise<string> text
+     */
+    async function deleteError(res: Response): Promise<string> {
+        const body = (await res.text().catch(() => '')).trim();
+        return `${$t('saves.delete_error')} (${res.status}${body ? `: ${body}` : ''})`;
     }
 
     /**
      * Asks before deleting an archive
      * @param group: CloudSaveVersion[] versions
      */
-    function askDeleteArchive(group: CloudSaveVersion[]) {
+    async function askDeleteArchive(group: CloudSaveVersion[]) {
         const first = group[0];
-        confirm = {
-            title: $t('saves.delete_archive_title'),
-            message: $t('saves.delete_archive_confirm', { values: { entry: first.entryName, count: group.length } }),
-            label: $t('common.delete'),
-            danger: true,
-            run: () =>
-                run(async () => {
-                    const res = await fetch(`${serverUrl.replace(/\/$/, '')}/api/user/save-games/delete-slot`, {
-                        method: 'POST',
-                        headers: { Authorization: `Bearer ${jwt}`, 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            binding: first.binding,
-                            owningGameUUID: first.owningGameUUID,
-                            shareKey: first.shareKey,
-                            entryName: first.entryName,
-                            deviceId: first.slotDeviceId
-                        })
-                    });
-                    if (!res.ok) throw new Error($t('saves.delete_error'));
+        const values = { entry: first.entryName, count: group.length };
+        const confirmed = await askConfirm(
+            $t('saves.delete_archive_title'),
+            $t('saves.delete_archive_confirm', { values }),
+            $t('common.delete'),
+            true
+        );
+        if (!confirmed) return;
+        await run(async () => {
+            const res = await fetch(`${serverUrl.replace(/\/$/, '')}/api/user/save-games/delete-slot`, {
+                method: 'POST',
+                headers: { Authorization: `Bearer ${jwt}`, 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    binding: first.binding,
+                    owningGameUUID: first.owningGameUUID,
+                    shareKey: first.shareKey,
+                    entryName: first.entryName,
+                    deviceId: first.slotDeviceId
                 })
-        };
+            });
+            if (!res.ok) throw new Error(await deleteError(res));
+        }, $t('saves.archive_deleted', { values }));
     }
 
     /**
@@ -298,7 +320,7 @@
      * @param e: KeyboardEvent event
      */
     function onKeydown(e: KeyboardEvent) {
-        if (e.key === 'Escape' && !confirm && !conflicts) onClose();
+        if (e.key === 'Escape' && $dialogQueue.length === 0 && !conflicts) onClose();
     }
 </script>
 
@@ -462,21 +484,6 @@
                 syncNow(decisions);
             }}
             onCancel={() => (conflicts = null)}
-    />
-{/if}
-
-{#if confirm}
-    {@const question = confirm}
-    <ConfirmDialog
-            title={question.title}
-            message={question.message}
-            confirmLabel={question.label}
-            danger={question.danger}
-            onConfirm={() => {
-                confirm = null;
-                void question.run();
-            }}
-            onCancel={() => (confirm = null)}
     />
 {/if}
 

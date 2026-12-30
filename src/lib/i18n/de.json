@@ -1274,7 +1274,13 @@
     "global_title": "Spielübergreifende Spielstände",
     "global_hint": "Archive, die für alle Spiele eines Executors gelten (z. B. Emulator-Einstellungen). Eine wiederhergestellte Version wird beim nächsten Start jedes Spiels geladen.",
     "global_empty": "Keine spielübergreifenden Archive in der Cloud.",
-    "global_restored": "Wiederhergestellt. Wird beim nächsten Spielstart geladen."
+    "global_restored": "Wiederhergestellt. Wird beim nächsten Spielstart geladen.",
+    "done_title": "Erledigt",
+    "restored": "„{entry}“ wurde wiederhergestellt und ist jetzt die neueste Version.",
+    "applied": "„{entry}“ wurde übernommen und als Stand dieses Geräts hochgeladen.",
+    "version_deleted": "Die Version von „{entry}“ vom {date} wurde gelöscht.",
+    "archive_deleted": "Alle {count} Versionen von „{entry}“ wurden gelöscht.",
+    "restore_error": "Wiederherstellen fehlgeschlagen."
   },
   "plugins": {
     "consent": {

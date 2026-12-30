@@ -1274,7 +1274,13 @@
     "global_title": "Saves shared by all games",
     "global_hint": "Archives that apply to all games of an executor (e.g. emulator settings). A restored version is loaded at the next start of each game.",
     "global_empty": "No archives shared by all games in the cloud.",
-    "global_restored": "Restored. Loaded at the next game start."
+    "global_restored": "Restored. Loaded at the next game start.",
+    "done_title": "Done",
+    "restored": "\"{entry}\" was restored and is now the newest version.",
+    "applied": "\"{entry}\" was taken over and uploaded as the state of this device.",
+    "version_deleted": "The version of \"{entry}\" from {date} was deleted.",
+    "archive_deleted": "All {count} versions of \"{entry}\" were deleted.",
+    "restore_error": "Restoring failed."
   },
   "plugins": {
     "consent": {

@@ -1,7 +1,7 @@
 <script lang="ts">
     import { t } from 'svelte-i18n';
     import { onMount } from 'svelte';
-    import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
+    import { askConfirm, showAlert } from '#lib/dialogs.ts';
     import { ensureLocalDevice, getLocalDeviceId } from '#lib/api/devices.ts';
     import { getActiveServer } from '#lib/api.ts';
     import { bindingText } from '#lib/saveTexts.ts';
@@ -15,10 +15,8 @@
     let versions = $state<CloudSaveVersion[]>([]);
     let loading = $state(true);
     let error = $state('');
-    let message = $state('');
     let busy = $state(false);
     let myDeviceId = $state('');
-    let confirm = $state<{ title: string; message: string; label: string; danger: boolean; run: () => Promise<void> } | null>(null);
 
     /**
      * Save API URL
@@ -90,80 +88,86 @@
     }
 
     /**
-     * Runs an action and reloads
+     * Runs an action, reloads and shows the result in a notice
      * @param action: () => Promise<void> action
-     * @param done: string message when done
+     * @param done: string text on success
      */
-    async function act(action: () => Promise<void>, done = '') {
+    async function act(action: () => Promise<void>, done: string) {
         if (busy) return;
         busy = true;
-        message = '';
+        let failure: string | null = null;
         try {
             await action();
-            message = done;
         } catch (e) {
-            message = String(e);
+            failure = e instanceof Error ? e.message : String(e);
         } finally {
             busy = false;
-            await load();
         }
+        await load();
+        if (failure) void showAlert($t('common.error'), failure, $t('common.close'));
+        else void showAlert($t('saves.done_title'), done, $t('common.close'));
+    }
+
+    /**
+     * Helper Method: Error text of a failed request, with the status and the answer of the server
+     * @param res: Response answer
+     * @param text: string what failed
+     * @return Promise<string> text
+     */
+    async function requestError(res: Response, text: string): Promise<string> {
+        const body = (await res.text().catch(() => '')).trim();
+        return `${text} (${res.status}${body ? `: ${body}` : ''})`;
     }
 
     /**
      * Asks before restoring
      * @param version: CloudSaveVersion version
      */
-    function askRestore(version: CloudSaveVersion) {
-        confirm = {
-            title: $t('saves.restore_title'),
-            message: $t('saves.global_hint'),
-            label: $t('saves.restore'),
-            danger: false,
-            run: () =>
-                act(async () => {
-                    const res = await fetch(
-                        `${base()}/api/user/save-game/${encodeURIComponent(version.saveGameUUID)}/restore?deviceId=${encodeURIComponent(myDeviceId)}`,
-                        { method: 'POST', headers: headers() }
-                    );
-                    if (!res.ok) throw new Error(String(res.status));
-                }, $t('saves.global_restored'))
-        };
+    async function askRestore(version: CloudSaveVersion) {
+        if (!(await askConfirm($t('saves.restore_title'), $t('saves.global_hint'), $t('saves.restore')))) return;
+        await act(async () => {
+            const res = await fetch(
+                `${base()}/api/user/save-game/${encodeURIComponent(version.saveGameUUID)}/restore?deviceId=${encodeURIComponent(myDeviceId)}`,
+                { method: 'POST', headers: headers() }
+            );
+            if (!res.ok) throw new Error(await requestError(res, $t('saves.restore_error')));
+        }, $t('saves.global_restored'));
     }
 
     /**
      * Asks before deleting an archive
      * @param group: CloudSaveVersion[] versions
      */
-    function askDeleteArchive(group: CloudSaveVersion[]) {
+    async function askDeleteArchive(group: CloudSaveVersion[]) {
         const first = group[0];
-        confirm = {
-            title: $t('saves.delete_archive_title'),
-            message: $t('saves.delete_archive_confirm', { values: { entry: first.entryName, count: group.length } }),
-            label: $t('common.delete'),
-            danger: true,
-            run: () =>
-                act(async () => {
-                    const res = await fetch(`${base()}/api/user/save-games/delete-slot`, {
-                        method: 'POST',
-                        headers: { ...headers(), 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            binding: 'GLOBAL',
-                            owningGameUUID: null,
-                            shareKey: first.shareKey,
-                            entryName: first.entryName,
-                            deviceId: first.slotDeviceId
-                        })
-                    });
-                    if (!res.ok) throw new Error($t('saves.delete_error'));
+        const values = { entry: first.entryName, count: group.length };
+        const confirmed = await askConfirm(
+            $t('saves.delete_archive_title'),
+            $t('saves.delete_archive_confirm', { values }),
+            $t('common.delete'),
+            true
+        );
+        if (!confirmed) return;
+        await act(async () => {
+            const res = await fetch(`${base()}/api/user/save-games/delete-slot`, {
+                method: 'POST',
+                headers: { ...headers(), 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    binding: 'GLOBAL',
+                    owningGameUUID: null,
+                    shareKey: first.shareKey,
+                    entryName: first.entryName,
+                    deviceId: first.slotDeviceId
                 })
-        };
+            });
+            if (!res.ok) throw new Error(await requestError(res, $t('saves.delete_error')));
+        }, $t('saves.archive_deleted', { values }));
     }
 </script>
 
 <div class="gs-root">
     <h2>{$t('saves.global_title')}</h2>
     <p class="setting-hint">{$t('saves.global_hint')}</p>
-    {#if message}<p class="setting-hint">{message}</p>{/if}
     {#if loading && versions.length === 0}
         <p class="setting-hint">{$t('saves.loading')}</p>
     {:else if error}
@@ -202,21 +206,6 @@
         {/each}
     {/if}
 </div>
-
-{#if confirm}
-    {@const question = confirm}
-    <ConfirmDialog
-            title={question.title}
-            message={question.message}
-            confirmLabel={question.label}
-            danger={question.danger}
-            onConfirm={() => {
-                confirm = null;
-                void question.run();
-            }}
-            onCancel={() => (confirm = null)}
-    />
-{/if}
 
 <style>
     .gs-root h2 {
