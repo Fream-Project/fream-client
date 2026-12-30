@@ -1,6 +1,7 @@
 <script lang="ts">
     import '#lib/styles/runtime.css';
     import GlobalSaves from '#lib/components/GlobalSaves.svelte';
+    import { askConfirm, showAlert } from '#lib/dialogs.ts';
     import { onMount } from 'svelte';
     import { SvelteSet } from 'svelte/reactivity';
     import { t } from '#lib/i18n-helper.ts';
@@ -238,7 +239,8 @@
      * @param forceOverwrite: boolean replace local changes
      */
     async function handleSyncAll(forceOverwrite: boolean) {
-        if (forceOverwrite && !window.confirm($t('executors.confirm_sync_all'))) {
+        if (isSyncingAll) return;
+        if (forceOverwrite && !(await askConfirm($t('executors.sync_all'), $t('executors.confirm_sync_all'), $t('executors.sync_all')))) {
             return;
         }
         isSyncingAll = true;
@@ -248,7 +250,7 @@
             await refreshLibrary();
         } catch (err: any) {
             console.error('Could not sync executors from server:', err);
-            alert($t('executors.sync_error', { values: { error: String(err) } }));
+            void showAlert($t('common.error'), $t('executors.sync_error', { values: { error: String(err) } }), $t('common.close'));
         } finally {
             isSyncingAll = false;
         }
@@ -260,9 +262,13 @@
      * @param name: string shown name
      */
     async function handleSyncSingle(id: string, name: string) {
-        if (!window.confirm($t('executors.confirm_sync_single', { values: { name } }))) {
-            return;
-        }
+        if (syncingIds.has(id)) return;
+        const confirmed = await askConfirm(
+            $t('executors.sync_from_server'),
+            $t('executors.confirm_sync_single', { values: { name } }),
+            $t('executors.sync_from_server')
+        );
+        if (!confirmed) return;
         syncingIds.add(id);
         try {
             const token = getAuthToken() ?? '';
@@ -270,7 +276,7 @@
             await refreshLibrary();
         } catch (err: any) {
             console.error(`Could not sync executor ${id}:`, err);
-            alert($t('executors.sync_error', { values: { error: String(err) } }));
+            void showAlert($t('common.error'), $t('executors.sync_error', { values: { error: String(err) } }), $t('common.close'));
         } finally {
             syncingIds.delete(id);
         }
@@ -293,9 +299,9 @@
             // archiveType "" = a file without extension, e.g. a single binary, only null means no file
             const unavailable = missing.filter(m => !m.downloadUrl || m.archiveType == null);
             if (unavailable.length > 0) {
-                alert($t('executors.download_unavailable', {
+                void showAlert($t('common.error'), $t('executors.download_unavailable', {
                     values: { runtimes: unavailable.map(m => m.name || m.runtimeId).join(', ') }
-                }));
+                }), $t('common.close'));
             }
             for (const m of missing) {
                 if (!m.downloadUrl || m.archiveType == null || pendingRuntimeIds.has(m.runtimeId)) continue;
@@ -311,7 +317,7 @@
             }
         } catch (err: any) {
             console.error(`Could not download executor ${exec.id}:`, err);
-            alert($t('executors.download_error', { values: { error: String(err) } }));
+            void showAlert($t('common.error'), $t('executors.download_error', { values: { error: String(err) } }), $t('common.close'));
         } finally {
             preparingDownloadIds.delete(exec.id);
         }
@@ -500,7 +506,7 @@
             closeEditor();
         } catch (err: any) {
             console.error('Failed to save local execution plan:', err);
-            alert($t('executors.save_error', { values: { error: String(err) } }));
+            void showAlert($t('common.error'), $t('executors.save_error', { values: { error: String(err) } }), $t('common.close'));
         } finally {
             isSavingPlan = false;
         }

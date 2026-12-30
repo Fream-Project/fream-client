@@ -42,7 +42,8 @@
     "close": "Close",
     "remove": "Remove",
     "delete": "Delete",
-    "no_permission": "You do not have the permission for this."
+    "no_permission": "You do not have the permission for this.",
+    "error": "Error"
   },
   "server": {
     "label": "Server",
@@ -222,7 +223,8 @@
       "self_view": "Watch the stream here",
       "self_view_sub": "Shows what the other device sees and hears right now",
       "self_view_close": "Close"
-    }
+    },
+    "run_installer_error": "Could not start the file in the runtime: {error}"
   },
   "run": {
     "starting": "Starting...",

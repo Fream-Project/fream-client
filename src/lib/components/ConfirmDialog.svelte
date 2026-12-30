@@ -2,7 +2,8 @@
     import { t } from 'svelte-i18n';
 
     /**
-     * A question with "cancel" and one action, reachable with the controller (replaces `confirm()`)
+     * A question with "cancel" and one action, or with `notice` a notice with one button, reachable with the
+     * controller (replaces `confirm()` and `alert()`), shown centrally by `DialogHost`, see `dialogs.ts`
      */
     let {
         title,
@@ -10,6 +11,7 @@
         confirmLabel,
         danger = false,
         checkboxLabel = null,
+        notice = false,
         onConfirm,
         onCancel
     }: {
@@ -21,6 +23,10 @@
          * An option shown with the question, e.g. "also delete ", its value is passed to `onConfirm`.
          */
         checkboxLabel?: string | null;
+        /**
+         * Only one button, `confirmLabel`, for notices such as errors
+         */
+        notice?: boolean;
         onConfirm: (checked: boolean) => void;
         onCancel: () => void;
     } = $props();
@@ -57,7 +63,9 @@
             </label>
         {/if}
         <div class="cd-actions">
-            <button type="button" class="cd-btn" onclick={onCancel}>{$t('common.cancel')}</button>
+            {#if !notice}
+                <button type="button" class="cd-btn" onclick={onCancel}>{$t('common.cancel')}</button>
+            {/if}
             <button type="button" class="cd-btn" class:cd-danger={danger} class:cd-primary={!danger} onclick={() => onConfirm(checked)}>
                 {confirmLabel}
             </button>

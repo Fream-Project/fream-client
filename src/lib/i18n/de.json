@@ -42,7 +42,8 @@
     "close": "Schließen",
     "remove": "Entfernen",
     "delete": "Löschen",
-    "no_permission": "Dafür fehlt dir das Recht."
+    "no_permission": "Dafür fehlt dir das Recht.",
+    "error": "Fehler"
   },
   "server": {
     "label": "Server",
@@ -222,7 +223,8 @@
       "self_view": "Stream hier ansehen",
       "self_view_sub": "Zeigt, was das andere Gerät gerade sieht und hört",
       "self_view_close": "Schließen"
-    }
+    },
+    "run_installer_error": "Die Datei konnte nicht in der Runtime gestartet werden: {error}"
   },
   "run": {
     "starting": "Startet...",

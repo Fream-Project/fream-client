@@ -18,6 +18,7 @@
     import { WebviewWindow } from '@tauri-apps/api/webviewWindow';
     import { currentMonitor } from '@tauri-apps/api/window';
     import { t } from '#lib/i18n-helper.ts';
+    import { showAlert } from '#lib/dialogs.ts';
     import { downloadStore } from '#lib/stores/downloadStore.ts';
     import { checkImportSource, type ImportCheck } from '#lib/tauri/library.ts';
     import { STORAGE_PATH_KEY, USER_ID_KEY, ACTIVE_SERVER_KEY, isScopeReady } from '#lib/tauri/scope.ts';
@@ -999,7 +1000,7 @@
             }
         } catch (err) {
             console.error("Failed to run installer in prefix:", err);
-            alert("Error while starting file in prefix: " + String(err));
+            void showAlert($t('common.error'), $t('game_page.run_installer_error', { values: { error: String(err) } }), $t('common.close'));
         }
     }
 

@@ -7,6 +7,7 @@
     import Titlebar from '#lib/components/Titlebar.svelte';
     import UserHoverCardHost from '#lib/components/UserHoverCardHost.svelte';
     import SaveConflictHost from '#lib/components/SaveConflictHost.svelte';
+    import DialogHost from '#lib/components/DialogHost.svelte';
     import { statusText } from '#lib/saveTexts.ts';
     import type { SyncReport } from '#lib/types.ts';
     import ToastCard, { type DetailIcon, type ToastData } from '#lib/components/ToastCard.svelte';
@@ -852,6 +853,7 @@
         {#if !isEmbedded}<Titlebar showMenu={false} />{/if}
         <UserHoverCardHost />
         <SaveConflictHost />
+        <DialogHost />
 
         <div class="overlay-toast-wrapper">
             {#each toasts as toast (toast.id)}

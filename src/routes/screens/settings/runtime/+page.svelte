@@ -5,6 +5,7 @@
     import { t } from 'svelte-i18n';
     import { installedRuntimes, refreshLibrary } from '#lib/stores/libraryStore.ts';
     import { removeRuntime } from '#lib/tauri/library.ts';
+    import { askConfirm, showAlert } from '#lib/dialogs.ts';
 
     // Runtimes are only downloaded through their executor, executor page: the executor's execution plan holds
     // the ON_RUNTIME_INSTALL steps that set them up, unpacking, commands, files, downloaded on their own
@@ -25,7 +26,14 @@
      * @param label: string shown name
      */
     async function uninstallLocally(id: string, label: string) {
-        if (!window.confirm($t('runtime.confirm_delete', { values: { runtime: label } }))) return;
+        if (uninstallingIds.has(id)) return;
+        const confirmed = await askConfirm(
+            $t('runtime.uninstall'),
+            $t('runtime.confirm_delete', { values: { runtime: label } }),
+            $t('runtime.uninstall'),
+            true
+        );
+        if (!confirmed) return;
 
         uninstallingIds.add(id);
 
@@ -34,7 +42,7 @@
             await refreshLibrary();
         } catch (err) {
             console.error("Could not remove local runtime:", err);
-            alert($t('runtime.delete_error', { values: { error: String(err) } }));
+            void showAlert($t('common.error'), $t('runtime.delete_error', { values: { error: String(err) } }), $t('common.close'));
         } finally {
             uninstallingIds.delete(id);
         }
